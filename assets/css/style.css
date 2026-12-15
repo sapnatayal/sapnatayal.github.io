@@ -36,10 +36,15 @@
   /* Sizes — like the old Cargo site, everything scales with the window.
      --base is ~11px on a 1024px-wide screen and ~15.5px on a 1440px one. */
   --base: clamp(10px, 1.08vw, 16px);
-  --text: 1rem;          /* 16px — project page body text */
-  --text-lg: 1.375rem;   /* project page subtitles */
-  --text-small: max(12px, calc(var(--base) * 1.2));  /* captions + intro (Cargo: 1.2rem) */
-  --text-name: max(18px, calc(var(--base) * 1.8));   /* "Sapna Tayal" (Cargo: 1.8rem) */
+  /* Type scale — every font size on the site comes from these four.
+     Each grows a little with the window but stops at the max (last number). */
+  --text-xs:    clamp(10px, 0.75vw, 11.5px);  /* small labels */
+  --text-small: clamp(11px, 0.85vw, 13px);    /* captions, footer */
+  --text:       clamp(12px, 0.95vw, 14px);    /* project page body text */
+  --text-intro: clamp(12.5px, 1vw, 15px);     /* "Hello, I'm Sapna" intro block */
+  --text-lg:    clamp(13px, 1.1vw, 16px);     /* project subtitles + section headings */
+  --text-name:  clamp(14px, 1.25vw, 18px);    /* "Sapna Tayal" */
+  --text-title: clamp(16px, 1.6vw, 22px);     /* project page titles */
   --page-pad: max(12px, var(--base));                 /* edge padding (Cargo: 1rem) */
   --gap: max(10px, var(--base));                      /* space between thumbnails (Cargo: 1rem) */
   --radius: 0;           /* sharp corners */
@@ -54,7 +59,7 @@
   --intro-inset: 0.5;   /* intro starts/ends this far into the first/last column (0.5 = middle) */
 }
 @media (max-width: 900px) { :root { --cols: 2; --intro-inset: 0.25; } }  /* 1/4 of col 1 → 3/4 of col 2 */
-@media (max-width: 560px) { :root { --cols: 1; --intro-inset: 0; } }     /* phones: full width */
+@media (max-width: 560px) { :root { --cols: 1; --intro-inset: 0; --space: calc(var(--thumb-h) / 4); } }  /* phones: full width, tighter spacing */
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -125,7 +130,7 @@ main { padding: 0 var(--page-pad); }
   width: calc(var(--cols) * var(--col) + (var(--cols) - 1) * var(--gap) - 2 * var(--intro-inset) * var(--col));
   margin: 0 0 0 calc(var(--intro-inset) * var(--col));
   padding: var(--space) 0;
-  font-size: var(--text-small);
+  font-size: var(--text-intro);
   font-weight: 500;
   line-height: 1.3;
 }
@@ -143,7 +148,7 @@ main { padding: 0 var(--page-pad); }
 .intro .link-row { margin-top: 1.25em; }
 @media (max-width: 560px) {
   .intro { flex-direction: column; }
-  .intro-photo { width: 60%; }
+  .intro-photo { width: 40%; }
 }
 
 /* ---------- Project grid ---------- */
@@ -170,7 +175,7 @@ main { padding: 0 var(--page-pad); }
   height: 100%;
   object-fit: cover;
 }
-.card-placeholder { color: var(--ink-soft); font-size: 0.875rem; padding: 1rem; text-align: center; }
+.card-placeholder { color: var(--ink-soft); font-size: var(--text-xs); padding: 1rem; text-align: center; }
 
 .card-text { padding-top: 0.4em; font-size: var(--text-small); font-weight: 500; line-height: 1.2; }
 .card-title { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
@@ -179,17 +184,17 @@ main { padding: 0 var(--page-pad); }
 /* ---------- Project page (standard template) ---------- */
 .project { max-width: 72rem; margin: 0 auto; }
 .project-header { padding: clamp(1.5rem, 5vw, 3.5rem) 0 2rem; max-width: 46rem; }
-.project-header h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin: 0; }
+.project-header h1 { font-size: var(--text-title); margin: 0; }
 .project-subtitle { font-size: var(--text-lg); color: var(--ink-soft); margin: 0.4rem 0 1.5rem; }
-.project-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0; font-size: 0.875rem; }
+.project-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0; font-size: var(--text-xs); }
 .project-meta dt { color: var(--ink-soft); }
 .project-meta dd { margin: 0; }
 
 .project-hero { margin: 0 0 3rem; }
 .project-hero img { width: 100%; border-radius: var(--radius); }
 
-.project-body { max-width: 46rem; font-size: 1.0625rem; line-height: 1.65; }
-.project-body h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+.project-body { max-width: 46rem; font-size: var(--text); line-height: 1.6; }
+.project-body h2 { font-size: var(--text-lg); margin: 2.5rem 0 0.75rem; }
 .project-body a { text-decoration: underline; text-underline-offset: 0.2em; }
 .project-body img { margin: 2rem 0; border-radius: var(--radius); }
 

@@ -4,8 +4,8 @@ subtitle: Human Factors and Engineering Design for a race car
 order: 3
 year:
 role:
-tags: [Industrial Design, Engineering]
-cover: https://freight.cargo.site/w/1000/q/75/i/L2218839275893607222876750327525/Steering-Wheel.jpg   # TEMP: hotlinked from old Cargo site
+cover: /assets/images/projects/24e-steering-wheel/cover.jpg
+cover_alt: 24e steering wheel
 ---
 
 Project write-up goes here.

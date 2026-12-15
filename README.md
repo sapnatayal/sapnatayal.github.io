@@ -24,7 +24,6 @@ A Jekyll site hosted free on GitHub Pages. Edit locally in VS Code, push, and th
    order: 7                # position in the grid (lower = earlier)
    year: 2026
    role: Designer
-   tags: [Craft, Textiles]
    cover: /assets/images/projects/my-project/cover.jpg
    cover_alt: What the cover image shows
    # layout: freeform      # uncomment for a fully custom page

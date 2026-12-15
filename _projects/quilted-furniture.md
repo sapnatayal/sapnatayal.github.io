@@ -4,8 +4,7 @@ subtitle: Human-Computer Interaction research paper
 order: 2
 year: 2025            # ← check
 role: Lead author
-tags: [Research, HCI, Fabrication]
-cover: https://freight.cargo.site/w/1000/q/75/i/K2125522958081716218901637213925/Quilting-Project2.jpg   # TEMP: hotlinked from old Cargo site
+cover: /assets/images/projects/quilted-furniture/cover.jpg
 cover_alt: Quilted foldable lamp, chair and bag made with machine sewing
 ---
 
