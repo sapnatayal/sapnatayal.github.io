@@ -1,26 +1,38 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Project page. Header (title + details column), hero image,
+  then the page's own content — see _projects/stolas.md for the
+  building blocks (intro, results row, chapters).
+{%- endcomment -%}
 <article class="project">
-  <header class="project-header">
-    <h1>{{ page.title }}</h1>
-    {% if page.subtitle %}<p class="project-subtitle">{{ page.subtitle }}</p>{% endif %}
-    <dl class="project-meta">
-      {% if page.year %}<div><dt>Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
-      {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
-      {% if page.collaborators %}<div><dt>With</dt><dd>{{ page.collaborators }}</dd></div>{% endif %}
-    </dl>
+  <header class="project-header pgrid">
+    <div class="project-titles">
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="project-subtitle">{{ page.subtitle }}</p>{% endif %}
+    </div>
+    {% if page.details %}<div class="project-details">{{ page.details | markdownify }}</div>{% endif %}
   </header>
 
-  {% if page.cover %}
-  <figure class="project-hero">
-    <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title }}">
-  </figure>
-  {% endif %}
+  {% if page.hero %}{% include figure.html src=page.hero class="project-hero" %}{% endif %}
 
   <div class="project-body">
     {{ content }}
   </div>
 
-  <a class="back-link" href="{{ '/' | relative_url }}">← All projects</a>
+  {%- assign sorted = site.projects | sort: "order" -%}
+  {%- assign next = sorted | first -%}
+  {%- for p in sorted -%}
+    {%- if p.url == page.url -%}
+      {%- assign i = forloop.index -%}
+      {%- if sorted[i] -%}{%- assign next = sorted[i] -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {% if next.url != page.url %}
+  <nav class="project-next">
+    <span>Next project</span>
+    <a href="{{ next.url | relative_url }}">{{ next.title }} →</a>
+  </nav>
+  {% endif %}
 </article>

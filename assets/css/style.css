@@ -181,25 +181,60 @@ main { padding: 0 var(--page-pad); }
 .card-title { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
 .card-subtitle { margin: 0; color: var(--ink-soft); }
 
-/* ---------- Project page (standard template) ---------- */
-.project { max-width: 72rem; margin: 0 auto; }
-.project-header { padding: clamp(1.5rem, 5vw, 3.5rem) 0 2rem; max-width: 46rem; }
+/* ---------- Project page (standard template) ----------
+   12-column grid: text on the left (cols 1–3), images on the right (cols 5–12).
+   Every project page is built from: header, hero, intro, results row, chapters. */
+.pgrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+
+.project-header { align-items: end; padding: var(--space) 0 calc(var(--gap) * 1.5); }
+.project-titles { grid-column: 1 / 8; }
 .project-header h1 { font-size: var(--text-title); margin: 0; }
-.project-subtitle { font-size: var(--text-lg); color: var(--ink-soft); margin: 0.4rem 0 1.5rem; }
-.project-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0; font-size: var(--text-xs); }
-.project-meta dt { color: var(--ink-soft); }
-.project-meta dd { margin: 0; }
+.project-subtitle { font-size: var(--text-lg); color: var(--ink-soft); margin: 0.2rem 0 0; font-weight: 500; }
+.project-details { grid-column: 10 / 13; font-size: var(--text-small); color: var(--ink-soft); }
+.project-details p { margin: 0; }
 
-.project-hero { margin: 0 0 3rem; }
-.project-hero img { width: 100%; border-radius: var(--radius); }
+.project-hero { margin: 0; }
 
-.project-body { max-width: 46rem; font-size: var(--text); line-height: 1.6; }
-.project-body h2 { font-size: var(--text-lg); margin: 2.5rem 0 0.75rem; }
-.project-body a { text-decoration: underline; text-underline-offset: 0.2em; }
-.project-body img { margin: 2rem 0; border-radius: var(--radius); }
+.project-intro { padding: calc(var(--space) * 0.6) 0 var(--space); }
+.project-intro p { grid-column: 1 / 7; margin: 0; font-size: var(--text-intro); font-weight: 500; line-height: 1.4; }
 
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+
+.chapter { margin-top: calc(var(--space) * 1.5); align-items: start; }
+.chapter-text { grid-column: 1 / 4; position: sticky; top: var(--page-pad); line-height: 1.6; }
+.chapter-text h2 { font-size: var(--text-lg); margin: 0 0 0.75em; }
+.chapter-text p { margin: 0 0 0.9em; }
+.chapter-num { display: block; font-size: var(--text-xs); color: var(--ink-soft); margin-bottom: 0.4em; }
+.chapter-media { grid-column: 5 / 13; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--gap) * 1.5) var(--gap); align-items: start; }
+.span-2 { grid-column: 1 / -1; }
+
+/* Figures: image + caption underneath */
+.fig { margin: 0; }
+.fig-media { overflow: hidden; border-radius: var(--radius); background: var(--placeholder); }
+.fig-media img { width: 100%; }
+.fig-media[style] img { height: 100%; object-fit: cover; }
+.fig-media.is-missing { display: grid; place-items: center; }
+.fig-media.is-missing:not([style]) { aspect-ratio: 3 / 2; }
+.fig-missing { color: var(--ink-soft); font-size: var(--text-xs); padding: 1rem; }
+.fig figcaption { margin-top: 0.5em; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
+
+.project-next {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: calc(var(--space) * 1.5); padding-top: var(--gap);
+  border-top: 1px solid var(--line); color: var(--ink-soft);
+}
+.project-next a { color: var(--ink); font-size: var(--text-lg); font-weight: 500; }
+
+/* Phones and small tablets: everything stacks */
+@media (max-width: 720px) {
+  .pgrid > *, .project-intro p { grid-column: 1 / -1; }
+  .project-details { margin-top: 0.75rem; }
+  .chapter-text { position: static; margin-bottom: var(--gap); }
+  .results { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .chapter-media { grid-template-columns: 1fr; } }
+
+/* Simple image pair for the other (not yet rebuilt) project pages */
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: 2rem 0; }
 .pair img { margin: 0; width: 100%; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
-
-.back-link { display: inline-block; margin-top: 4rem; color: var(--ink-soft); }

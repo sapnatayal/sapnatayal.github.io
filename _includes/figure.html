@@ -1,0 +1,20 @@
+{%- comment -%}
+  One image + optional caption. Looks for the file in
+  /assets/images/projects/<project>/ — if it isn't there yet,
+  a grey placeholder shows the filename it's waiting for.
+  Params: src (filename), caption, alt, ratio (e.g. "4/3" crops to that shape),
+          span="2" (full width inside a two-column media grid), class
+{%- endcomment -%}
+{%- if page.images -%}{%- assign folder = page.images -%}{%- else -%}{%- capture folder -%}/assets/images/projects/{{ page.slug }}/{%- endcapture -%}{%- endif -%}
+{%- assign path = folder | append: include.src -%}
+{%- assign found = site.static_files | where: "path", path | first -%}
+<figure class="fig{% if include.span %} span-{{ include.span }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}">
+<div class="fig-media{% unless found %} is-missing{% endunless %}"{% if include.ratio %} style="aspect-ratio: {{ include.ratio }}"{% endif %}>
+{%- if found -%}
+<img src="{{ path | relative_url }}" alt="{{ include.alt | default: include.caption | default: page.title | escape }}" loading="lazy">
+{%- else -%}
+<span class="fig-missing">{{ include.src }}</span>
+{%- endif -%}
+</div>
+{%- if include.caption and include.caption != "" -%}<figcaption>{{ include.caption }}</figcaption>{%- endif -%}
+</figure>
