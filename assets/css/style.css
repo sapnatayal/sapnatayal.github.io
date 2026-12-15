@@ -25,23 +25,36 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-body);   /* e.g. a serif or quirky face for headings */
 
-  /* Colour */
-  --ink: #1c1c1c;
-  --ink-soft: #6b6b6b;
+  /* Colour (matched to the old Cargo site: soft black + 50% grey) */
+  --ink: rgba(0, 0, 0, 0.85);
+  --ink-soft: rgba(0, 0, 0, 0.5);
   --paper: #ffffff;
   --line: #e4e4e4;
   --placeholder: #f1f0ee;
   --accent: #1c1c1c;                  /* link hover colour — try something with personality */
 
-  /* Sizes */
-  --text: 1rem;          /* 16px */
-  --text-lg: 1.375rem;   /* project subtitles */
-  --text-intro: 1.0625rem; /* about-me text */
-  --page-pad: clamp(1rem, 3vw, 2.5rem);
-  --gap: clamp(1rem, 2vw, 1.75rem);
-  --radius: 6px;
-  --card-ratio: 16 / 10;
+  /* Sizes — like the old Cargo site, everything scales with the window.
+     --base is ~11px on a 1024px-wide screen and ~15.5px on a 1440px one. */
+  --base: clamp(10px, 1.08vw, 16px);
+  --text: 1rem;          /* 16px — project page body text */
+  --text-lg: 1.375rem;   /* project page subtitles */
+  --text-small: max(12px, calc(var(--base) * 1.2));  /* captions + intro (Cargo: 1.2rem) */
+  --text-name: max(18px, calc(var(--base) * 1.8));   /* "Sapna Tayal" (Cargo: 1.8rem) */
+  --page-pad: max(12px, var(--base));                 /* edge padding (Cargo: 1rem) */
+  --gap: max(10px, var(--base));                      /* space between thumbnails (Cargo: 1rem) */
+  --radius: 0;           /* sharp corners */
+  --card-ratio: 7 / 4;   /* thumbnail shape (Cargo: 488 x 279) — keep in step with --thumb-h */
+
+  /* Layout grid — everything on the homepage is measured off these.
+     (cqw = % of the page width; body is set as the measuring container below) */
+  --cols: 3;
+  --col: calc((100cqw - 2 * var(--page-pad) - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  --thumb-h: calc(var(--col) * 4 / 7);   /* height of one thumbnail */
+  --space: calc(var(--thumb-h) / 2);     /* big vertical spacing = half a thumbnail */
+  --intro-inset: 0.5;   /* intro starts/ends this far into the first/last column (0.5 = middle) */
 }
+@media (max-width: 900px) { :root { --cols: 2; --intro-inset: 0.25; } }  /* 1/4 of col 1 → 3/4 of col 2 */
+@media (max-width: 560px) { :root { --cols: 1; --intro-inset: 0; } }     /* phones: full width */
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,6 +69,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  container-type: inline-size;   /* lets --col measure the page width */
 }
 
 img { display: block; max-width: 100%; height: auto; }
@@ -72,20 +86,21 @@ main { padding: 0 var(--page-pad); }
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: var(--page-pad);
+  padding: calc(var(--page-pad) * 0.7) var(--page-pad) 0;
 }
-.site-name { font-size: 1.25rem; font-weight: 450; }
+.site-name { font-size: var(--text-name); font-weight: 500; line-height: 1.2; }
 
 .site-footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
-  margin-top: 6rem;
+  margin-top: var(--space);
   padding: 1.5rem var(--page-pad);
   border-top: 1px solid var(--line);
   color: var(--ink-soft);
-  font-size: 0.875rem;
+  font-size: var(--text-small);
+  font-weight: 500;
 }
 
 /* ---------- Link row ---------- */
@@ -100,31 +115,33 @@ main { padding: 0 var(--page-pad); }
 .link-row a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
 .link-row a:hover { text-decoration-color: currentColor; }
 
-/* ---------- Home intro (centred, photo + text) ---------- */
+/* ---------- Home intro (photo + text) ----------
+   Starts and ends partway into the first and last columns (see --intro-inset).
+   Space above (from the name) and below (to the grid) = half a thumbnail. */
 .intro {
   display: flex;
   align-items: flex-start;
-  gap: clamp(1.25rem, 3vw, 2rem);
-  max-width: 62rem;
-  margin: 0 auto;
-  padding: clamp(2rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4.5rem);
-  font-size: var(--text-intro);
-  line-height: 1.55;
+  gap: var(--gap);
+  width: calc(var(--cols) * var(--col) + (var(--cols) - 1) * var(--gap) - 2 * var(--intro-inset) * var(--col));
+  margin: 0 0 0 calc(var(--intro-inset) * var(--col));
+  padding: var(--space) 0;
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3;
 }
 .intro-photo {
   flex: none;
-  width: clamp(9rem, 18vw, 14rem);
+  width: calc(var(--col) / 2);   /* half a column: on 3 columns the text lines up with thumbnail 2 */
   height: auto;
-  aspect-ratio: 10 / 11;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius);
   /* Put the photo on the right instead: add  order: 2;  here */
 }
 .intro-text { flex: 1; }
 .intro-text p { margin: 0 0 0.6em; }
-.intro-hello { font-weight: 500; }
 .intro .link-row { margin-top: 1.25em; }
-@media (max-width: 640px) {
+@media (max-width: 560px) {
   .intro { flex-direction: column; }
   .intro-photo { width: 60%; }
 }
@@ -133,10 +150,11 @@ main { padding: 0 var(--page-pad); }
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: calc(var(--gap) * 1.5) var(--gap);
+  gap: var(--gap);
 }
 @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+/* (if you change the column counts here, change --cols in :root to match) */
 
 .card { display: block; }
 .card-media {
@@ -151,14 +169,12 @@ main { padding: 0 var(--page-pad); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
 }
-.card:hover .card-media img { transform: scale(1.03); }
 .card-placeholder { color: var(--ink-soft); font-size: 0.875rem; padding: 1rem; text-align: center; }
 
-.card-text { padding-top: 0.6rem; }
-.card-title { margin: 0; font-size: 1.125rem; font-weight: 450; line-height: 1.3; }
-.card-subtitle { margin: 0.1rem 0 0; color: var(--ink-soft); }
+.card-text { padding-top: 0.4em; font-size: var(--text-small); font-weight: 500; line-height: 1.2; }
+.card-title { margin: 0; font-size: inherit; font-weight: inherit; line-height: inherit; }
+.card-subtitle { margin: 0; color: var(--ink-soft); }
 
 /* ---------- Project page (standard template) ---------- */
 .project { max-width: 72rem; margin: 0 auto; }
