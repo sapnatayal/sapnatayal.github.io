@@ -1,0 +1,34 @@
+# ─── Site settings ───────────────────────────────────────────
+title: Sapna Tayal
+description: PhD student at the ATLAS Institute, University of Colorado Boulder. Computational craft, digital fabrication, and making.
+url: "https://sapnatayal.com"
+baseurl: ""
+
+# ─── Projects collection ─────────────────────────────────────
+# Each file in _projects/ becomes a page at /projects/<file-name>/
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+# ─── Build ───────────────────────────────────────────────────
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

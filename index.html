@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<section class="intro">
+  <!-- To remove the photo, delete this <img> line. To use your own, replace assets/images/about/photo.jpg -->
+  <img class="intro-photo" src="{{ '/assets/images/about/photo.jpg' | relative_url }}" alt="Sapna in the lab holding a large quilted panel">
+
+  <div class="intro-text">
+    <p class="intro-hello">Hello, I’m Sapna :)</p>
+    <p>
+      I am a design and human-computer interaction PhD student at the ATLAS Institute
+      at the University of Colorado Boulder. I am advised by Prof. Michael Rivera at
+      the Utility Research Lab, where I work on X.  <!-- ← fill in your research focus -->
+    </p>
+    <p>
+      I got my Bachelor’s in Industrial Design with minors in Human-Computer Interaction
+      and Physical Computing from Carnegie Mellon University. At CMU, I built FSAE
+      racecars and published HCI research on digital fabrication and large-scale
+      shape-changing structures, advised by Prof. Scott Hudson.
+    </p>
+    {% include links.html %}
+  </div>
+</section>
+
+{% assign projects = site.projects | where_exp: "p", "p.hidden != true" | sort: "order" %}
+<section class="grid" aria-label="Projects">
+  {% for project in projects %}
+    {% include project-card.html project=project %}
+  {% endfor %}
+</section>

@@ -1,0 +1,184 @@
+/* ============================================================
+   Sapna Tayal — site styles
+   Change the look from the variables in :root first.
+   ============================================================ */
+
+/* ---------- Fonts (self-hosted, in /assets/fonts) ---------- */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Type: swap these to change typefaces site-wide */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);   /* e.g. a serif or quirky face for headings */
+
+  /* Colour */
+  --ink: #1c1c1c;
+  --ink-soft: #6b6b6b;
+  --paper: #ffffff;
+  --line: #e4e4e4;
+  --placeholder: #f1f0ee;
+  --accent: #1c1c1c;                  /* link hover colour — try something with personality */
+
+  /* Sizes */
+  --text: 1rem;          /* 16px */
+  --text-lg: 1.375rem;   /* project subtitles */
+  --text-intro: 1.0625rem; /* about-me text */
+  --page-pad: clamp(1rem, 3vw, 2.5rem);
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  --radius: 6px;
+  --card-ratio: 16 / 10;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
+
+main { padding: 0 var(--page-pad); }
+
+/* ---------- Header / footer ---------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--page-pad);
+}
+.site-name { font-size: 1.25rem; font-weight: 450; }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 6rem;
+  padding: 1.5rem var(--page-pad);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* ---------- Link row ---------- */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.link-row a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; }
+.link-row a:hover { text-decoration-color: currentColor; }
+
+/* ---------- Home intro (centred, photo + text) ---------- */
+.intro {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+  font-size: var(--text-intro);
+  line-height: 1.55;
+}
+.intro-photo {
+  flex: none;
+  width: clamp(9rem, 18vw, 14rem);
+  height: auto;
+  aspect-ratio: 10 / 11;
+  object-fit: cover;
+  border-radius: var(--radius);
+  /* Put the photo on the right instead: add  order: 2;  here */
+}
+.intro-text { flex: 1; }
+.intro-text p { margin: 0 0 0.6em; }
+.intro-hello { font-weight: 500; }
+.intro .link-row { margin-top: 1.25em; }
+@media (max-width: 640px) {
+  .intro { flex-direction: column; }
+  .intro-photo { width: 60%; }
+}
+
+/* ---------- Project grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--gap) * 1.5) var(--gap);
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+.card { display: block; }
+.card-media {
+  aspect-ratio: var(--card-ratio);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--placeholder);
+  display: grid;
+  place-items: center;
+}
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-media img { transform: scale(1.03); }
+.card-placeholder { color: var(--ink-soft); font-size: 0.875rem; padding: 1rem; text-align: center; }
+
+.card-text { padding-top: 0.6rem; }
+.card-title { margin: 0; font-size: 1.125rem; font-weight: 450; line-height: 1.3; }
+.card-subtitle { margin: 0.1rem 0 0; color: var(--ink-soft); }
+
+/* ---------- Project page (standard template) ---------- */
+.project { max-width: 72rem; margin: 0 auto; }
+.project-header { padding: clamp(1.5rem, 5vw, 3.5rem) 0 2rem; max-width: 46rem; }
+.project-header h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin: 0; }
+.project-subtitle { font-size: var(--text-lg); color: var(--ink-soft); margin: 0.4rem 0 1.5rem; }
+.project-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 0; font-size: 0.875rem; }
+.project-meta dt { color: var(--ink-soft); }
+.project-meta dd { margin: 0; }
+
+.project-hero { margin: 0 0 3rem; }
+.project-hero img { width: 100%; border-radius: var(--radius); }
+
+.project-body { max-width: 46rem; font-size: 1.0625rem; line-height: 1.65; }
+.project-body h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+.project-body a { text-decoration: underline; text-underline-offset: 0.2em; }
+.project-body img { margin: 2rem 0; border-radius: var(--radius); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: 2rem 0; }
+.pair img { margin: 0; width: 100%; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+
+.back-link { display: inline-block; margin-top: 4rem; color: var(--ink-soft); }

@@ -1,0 +1,5 @@
+<ul class="link-row">
+  {% for link in site.data.links %}
+  <li><a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a></li>
+  {% endfor %}
+</ul>
