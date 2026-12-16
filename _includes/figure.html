@@ -2,16 +2,27 @@
   One image + optional caption. Looks for the file in
   /assets/images/projects/<project>/ — if it isn't there yet,
   a grey placeholder shows the filename it's waiting for.
-  Params: src (filename), caption, alt, ratio (e.g. "4/3" crops to that shape),
-          span="2" (full width inside a two-column media grid), class
+  Params: src (filename — .jpg/.png/.gif, or .mp4/.webm for a silent looping clip),
+          caption, alt, ratio (e.g. "4/3" crops to that shape),
+          span="2" (full width inside a two-column media grid), class,
+          w + h (optional pixel size). Inside a <div class="row"> images line up
+          side by side at the same height, uncropped — sizes are worked out
+          automatically once the file is there; w + h just avoids a jump on load.
 {%- endcomment -%}
 {%- if page.images -%}{%- assign folder = page.images -%}{%- else -%}{%- capture folder -%}/assets/images/projects/{{ page.slug }}/{%- endcapture -%}{%- endif -%}
 {%- assign path = folder | append: include.src -%}
 {%- assign found = site.static_files | where: "path", path | first -%}
-<figure class="fig{% if include.span %} span-{{ include.span }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}">
-<div class="fig-media{% unless found %} is-missing{% endunless %}"{% if include.ratio %} style="aspect-ratio: {{ include.ratio }}"{% endif %}>
+{%- assign flex = nil -%}
+{%- if include.w and include.h -%}{%- assign flex = include.w | times: 1.0 | divided_by: include.h -%}{%- endif -%}
+<figure class="fig{% if include.span %} span-{{ include.span }}{% endif %}{% if include.class %} {{ include.class }}{% endif %}"{% if flex %} style="flex: {{ flex }} 1 0%"{% endif %}>
+<div class="fig-media{% unless found %} is-missing{% endunless %}"{% if include.ratio %} style="aspect-ratio: {{ include.ratio }}"{% elsif flex %} style="aspect-ratio: {{ include.w }} / {{ include.h }}"{% endif %}>
 {%- if found -%}
+{%- assign ext = include.src | split: "." | last | downcase -%}
+{%- if ext == "mp4" or ext == "webm" -%}
+<video src="{{ path | relative_url }}" autoplay muted loop playsinline preload="metadata" aria-label="{{ include.alt | default: include.caption | escape }}"></video>
+{%- else -%}
 <img src="{{ path | relative_url }}" alt="{{ include.alt | default: include.caption | default: page.title | escape }}" loading="lazy">
+{%- endif -%}
 {%- else -%}
 <span class="fig-missing">{{ include.src }}</span>
 {%- endif -%}

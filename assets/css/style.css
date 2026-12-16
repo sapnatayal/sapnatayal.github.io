@@ -192,13 +192,26 @@ main { padding: 0 var(--page-pad); }
 .project-subtitle { font-size: var(--text-lg); color: var(--ink-soft); margin: 0.2rem 0 0; font-weight: 500; }
 .project-details { grid-column: 10 / 13; font-size: var(--text-small); color: var(--ink-soft); }
 .project-details p { margin: 0; }
+.project-details p + p { margin-top: 0.6em; }
 
 .project-hero { margin: 0; }
 
 .project-intro { padding: calc(var(--space) * 0.6) 0 var(--space); }
 .project-intro p { grid-column: 1 / 7; margin: 0; font-size: var(--text-intro); font-weight: 500; line-height: 1.4; }
+.project-intro p + p { margin-top: 1em; font-size: var(--text); font-weight: 400; line-height: 1.6; }   /* a longer intro: 2nd paragraph onward in body text */
 
-.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+/* Row of images at equal heights, nothing cropped (figures carry w/h → flex) */
+.row { display: flex; gap: var(--gap); align-items: flex-start; }
+.row > .fig { min-width: 0; flex: 1 1 0%; }
+.row-caption { margin: 0.5em 0 0; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
+.chapter-media > .row, .chapter-media > .row-caption { grid-column: 1 / -1; }
+
+/* A section holding several chapters (e.g. "Designed Objects" → lamp, bag, …) */
+.section-title { margin: calc(var(--space) * 1.5) 0 0; padding-top: var(--gap); border-top: 1px solid var(--line); font-size: var(--text-lg); }
+.section-title .chapter-num { display: inline; margin: 0 1em 0 0; }
+.section-title + .chapter { margin-top: calc(var(--gap) * 2); }
+.chapter-text h3 { font-size: var(--text); font-weight: 500; margin: 0 0 0.5em; }
+.chapter-text a, .project-details a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .chapter { margin-top: calc(var(--space) * 1.5); align-items: start; }
 .chapter-text { grid-column: 1 / 4; position: sticky; top: var(--page-pad); line-height: 1.6; }
@@ -211,8 +224,8 @@ main { padding: 0 var(--page-pad); }
 /* Figures: image + caption underneath */
 .fig { margin: 0; }
 .fig-media { overflow: hidden; border-radius: var(--radius); background: var(--placeholder); }
-.fig-media img { width: 100%; }
-.fig-media[style] img { height: 100%; object-fit: cover; }
+.fig-media img, .fig-media video { display: block; width: 100%; }
+.fig-media[style] img, .fig-media[style] video { height: 100%; object-fit: cover; }
 .fig-media.is-missing { display: grid; place-items: center; }
 .fig-media.is-missing:not([style]) { aspect-ratio: 3 / 2; }
 .fig-missing { color: var(--ink-soft); font-size: var(--text-xs); padding: 1rem; }
@@ -230,7 +243,8 @@ main { padding: 0 var(--page-pad); }
   .pgrid > *, .project-intro p { grid-column: 1 / -1; }
   .project-details { margin-top: 0.75rem; }
   .chapter-text { position: static; margin-bottom: var(--gap); }
-  .results { grid-template-columns: 1fr; }
+  .row { flex-direction: column; }
+  .row > .fig { flex: none !important; width: 100%; }
 }
 @media (max-width: 480px) { .chapter-media { grid-template-columns: 1fr; } }
 

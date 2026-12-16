@@ -36,3 +36,18 @@ layout: default
   </nav>
   {% endif %}
 </article>
+
+<script>
+  /* Rows of images: give each figure a width proportional to its shape,
+     so every image in the row ends up the same height, uncropped. */
+  document.querySelectorAll('.row > .fig').forEach(function (fig) {
+    var m = fig.querySelector('img, video');
+    if (!m || fig.style.flex) return;
+    function size() {
+      var w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
+      if (w && h) fig.style.flex = (w / h) + ' 1 0%';
+    }
+    if (m.tagName === 'VIDEO') { m.readyState >= 1 ? size() : m.addEventListener('loadedmetadata', size); }
+    else { m.loading = 'eager'; m.complete ? size() : m.addEventListener('load', size); }
+  });
+</script>

@@ -15,10 +15,10 @@ details: One donated at Pittsburgh’s Contemporary Craft Auction, one gifted, a
 <div class="project-intro pgrid">
 <p>Magnifying glasses invite discovery but often fade into the background. Through Stolas, I explore how tools shape behavior and foster relationships. Inspired by wood—its stories of the past and life beyond ours—I consider tools as companions, that we share time with, rather than possessions.</p>
 </div>
-<div class="results">
-{% include figure.html src="result-grass.jpg" ratio="4/5" alt="Three Stolas magnifiers on grass" %}
-{% include figure.html src="result-table.jpg" ratio="4/5" alt="Stolas in use at a table" %}
-{% include figure.html src="result-detail.jpg" ratio="4/5" alt="Detail of the wooden edge" %}
+<div class="row">
+{% include figure.html src="result-grass.jpg" w="4032" h="2268" alt="Three Stolas magnifiers on grass" %}
+{% include figure.html src="result-table.jpg" w="4589" h="2868" alt="Stolas in use at a table" %}
+{% include figure.html src="result-detail.jpg" w="2978" h="2234" alt="Detail of the wooden edge" %}
 </div>
 <section class="chapter pgrid">
 <div class="chapter-text">
@@ -27,8 +27,8 @@ details: One donated at Pittsburgh’s Contemporary Craft Auction, one gifted, a
 <p>Stolas beetles, inspire both the form and its purpose—to take a closer look at the creatures we share the planet with.</p>
 </div>
 <div class="chapter-media">
-{% include figure.html src="inspiration-beetle.jpg" ratio="1/1" alt="Stolas beetle" %}
-{% include figure.html src="inspiration-wood.jpg" ratio="1/1" alt="Early wooden form" %}
+{% include figure.html src="inspiration-beetle.jpg" alt="Stolas beetle" %}
+{% include figure.html src="inspiration-wood.jpg" alt="Early wooden form" %}
 </div>
 </section>
 <section class="chapter pgrid">
@@ -50,15 +50,15 @@ details: One donated at Pittsburgh’s Contemporary Craft Auction, one gifted, a
 </div>
 <div class="chapter-media">
 {% include figure.html src="process-board.jpg" span="2" alt="Illustrated fabrication process" %}
-{% include figure.html src="fab-01.jpg" ratio="4/3" caption="Glass and rivet holes cut out first." %}
-{% include figure.html src="fab-02.jpg" ratio="4/3" caption="" %}
-{% include figure.html src="fab-03.jpg" ratio="4/3" caption="3D printed jigs to support shaping." %}
-{% include figure.html src="fab-04.jpg" ratio="4/3" caption="" %}
-{% include figure.html src="fab-05.jpg" ratio="4/3" caption="Hand carving form and ensuring 3 identical pieces are made." %}
-{% include figure.html src="fab-06.jpg" ratio="4/3" caption="" %}
-{% include figure.html src="fab-07.jpg" ratio="4/3" caption="Finishing shaping after assembly of layers and oiling!" %}
-{% include figure.html src="fab-08.jpg" ratio="4/3" caption="" %}
-{% include figure.html src="studies-bench.jpg" ratio="4/3" caption="" %}
-{% include figure.html src="studies-lineup.jpg" ratio="4/3" caption="" %}
+{% include figure.html src="fab-01.jpg" caption="Glass and rivet holes cut out first." %}
+{% include figure.html src="fab-02.jpg" caption="" %}
+{% include figure.html src="fab-03.jpg" caption="3D printed jigs to support shaping." %}
+{% include figure.html src="fab-04.jpg" caption="" %}
+{% include figure.html src="fab-05.jpg" caption="Hand carving form and ensuring 3 identical pieces are made." %}
+{% include figure.html src="fab-06.jpg" caption="" %}
+{% include figure.html src="fab-07.jpg" caption="Finishing shaping after assembly of layers and oiling!" %}
+{% include figure.html src="fab-08.jpg" caption="" %}
+{% include figure.html src="studies-bench.jpg" caption="" %}
+{% include figure.html src="studies-lineup.jpg" caption="" %}
 </div>
 </section>
