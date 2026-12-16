@@ -15,7 +15,7 @@ layout: default
     {% if page.details %}<div class="project-details">{{ page.details | markdownify }}</div>{% endif %}
   </header>
 
-  {% if page.hero %}{% include figure.html src=page.hero class="project-hero" %}{% endif %}
+  {% if page.hero %}{% include figure.html src=page.hero caption=page.hero_caption class="project-hero" %}{% endif %}
 
   <div class="project-body">
     {{ content }}

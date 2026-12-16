@@ -210,6 +210,23 @@ main { padding: 0 var(--page-pad); }
 .section-title { margin: calc(var(--space) * 1.5) 0 0; padding-top: var(--gap); border-top: 1px solid var(--line); font-size: var(--text-lg); }
 .section-title .chapter-num { display: inline; margin: 0 1em 0 0; }
 .section-title + .chapter { margin-top: calc(var(--gap) * 2); }
+/* Big centred statement (e.g. a key statistic) */
+.statement { margin: calc(var(--space) * 1.5) 0 0; }
+.statement > * { grid-column: 4 / 10; margin: 0; }
+.statement p { font-size: var(--text-title); font-weight: 500; line-height: 1.3; }
+.statement p + p { margin-top: 0.8em; font-size: var(--text-lg); color: var(--ink-soft); }
+.statement sup a { font-size: 0.6em; color: var(--ink-soft); }
+
+/* Three side-by-side columns, each with its own heading, image and text */
+.thirds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--gap) * 1.5) var(--gap); margin-top: calc(var(--gap) * 2); align-items: start; }
+.thirds h3 { font-size: var(--text); font-weight: 500; margin: 0 0 0.5em; }
+.thirds p { margin: 0.75em 0 0; line-height: 1.6; }
+.thirds .answer { color: var(--ink-soft); font-style: italic; }
+
+/* References at the bottom of a page */
+.footnotes { margin-top: calc(var(--space) * 1.5); font-size: var(--text-small); color: var(--ink-soft); max-width: 46rem; }
+.footnotes a { text-decoration: underline; text-underline-offset: 0.2em; }
+
 .chapter-text h3 { font-size: var(--text); font-weight: 500; margin: 0 0 0.5em; }
 .chapter-text a, .project-details a { text-decoration: underline; text-underline-offset: 0.2em; }
 
@@ -244,6 +261,8 @@ main { padding: 0 var(--page-pad); }
   .project-details { margin-top: 0.75rem; }
   .chapter-text { position: static; margin-bottom: var(--gap); }
   .row { flex-direction: column; }
+  .statement > * { grid-column: 1 / -1; }
+  .thirds { grid-template-columns: 1fr; }
   .row > .fig { flex: none !important; width: 100%; }
 }
 @media (max-width: 480px) { .chapter-media { grid-template-columns: 1fr; } }
