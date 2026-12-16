@@ -1,6 +1,6 @@
 ---
-title: Stained glass
-subtitle: Computational planning for stained glass fabrication
+title: Computational planning tool for stained glass 
+subtitle: Human-Computer Interaction research paper
 order: 1
 year: 2026
 cover:
