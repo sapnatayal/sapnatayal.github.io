@@ -6,11 +6,12 @@ cover: /assets/images/projects/quilted-furniture/cover.jpg
 cover_alt: Quilted foldable lamp, chair and bag made with machine sewing
 hero: hero.jpg
 details: |
-  I first authored this paper in collaboration with Dr. Lea Albaugh, Dr. Jim McCann, and Dr. Scott Hudson.
+  # I first authored this paper in collaboration with Dr. Lea Albaugh, Dr. Jim McCann, and Dr. Scott Hudson.
 
-  Accepted to ACM Human Factors in Computing Systems, CHI 2025.
+  # Accepted to ACM Human Factors in Computing Systems, CHI 2025.
 
   [Full paper ↗](https://dl.acm.org/doi/10.1145/3706598.3713735)
+  [Paper video ↗](https://www.youtube.com/watch?v=y7TktvS-8uM)
 ---
 {% comment %}
   Images live in /assets/images/projects/quilted-furniture/ — drop files in with
