@@ -5,7 +5,7 @@ order: 2
 cover: /assets/images/projects/quilted-furniture/cover.jpg
 cover_alt: Quilted foldable lamp, chair and bag made with machine sewing
 hero: hero.jpg
-details: 
+details: |
   [Full paper ↗](https://dl.acm.org/doi/10.1145/3706598.3713735)
   [Paper video ↗](https://www.youtube.com/watch?v=y7TktvS-8uM)
 ---
