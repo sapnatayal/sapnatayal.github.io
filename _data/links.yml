@@ -1,8 +1,8 @@
 # The row of links under your intro (and in the footer).
 # Add, remove or reorder freely.
 - label: Google Scholar
-  url: https://scholar.google.com/   # ← replace with your profile URL
+  url: https://scholar.google.com/citations?user=l0jVlg4AAAAJ&hl=en   # ← replace with your profile URL
 - label: Email
-  url: mailto:you@colorado.edu       # ← replace
+  url: mailto:sata8923@colorado.edu       # ← replace
 - label: LinkedIn
-  url: https://www.linkedin.com/     # ← replace
+  url: https://www.linkedin.com/in/sapnatayal/     # ← replace
