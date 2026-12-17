@@ -24,9 +24,9 @@ details: Designing for meaningful connections with electronic devices. Design th
 {% include figure.html src="string-details.jpg" caption="String for headband tensioning, earcup adjustment (left) and holding cushion fabric (right). Strung by you for accessible adjustability and replaceability." %}
 </div>
 
-<h2 class="section-title">Motivations</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Motivations</h2>
 <p>Headphones are expressive personal devices, but their form and function remain static.</p>
 <p>You interact with them in the form you buy them, unable to fix, upgrade or personalize along the way. They plan for their obsolescence.</p>
 </div>
@@ -69,13 +69,13 @@ details: Designing for meaningful connections with electronic devices. Design th
 </div>
 
 <h2 class="section-title">Development</h2>
-<div class="row" style="margin-top: calc(var(--gap) * 2)">
+<div class="row">
 {% include figure.html src="development-1.jpg" caption="Shared mounting points between interchangeable parts." %}
 {% include figure.html src="development-2.jpg" caption="Intuitive mechanisms that engage you in assembly to form closer connections to the object." %}
 </div>
 
 <h2 class="section-title">Design Iterations</h2>
-<div style="margin-top: calc(var(--gap) * 2)">
+<div>
 {% include figure.html src="iterations.jpg" caption="Quick CAD and 3D models to prototype methods for disassembly and modularity." %}
 </div>
 <div class="row" style="margin-top: calc(var(--gap) * 2)">

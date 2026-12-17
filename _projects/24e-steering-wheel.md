@@ -22,9 +22,9 @@ details: |
 {% include figure.html src="overview-strip.jpg" alt="Steering wheel views" %}
 </div>
 
-<h2 class="section-title">Design Overview</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Design Overview</h2>
 <h3>Built up in layers</h3>
 <p>The wheel is built around a structural carbon-fiber plate with a honeycomb-Nomex core and a solid carbon hardpoint. A 10-pin electronic quick-disconnect communicates input from 4 buttons and regenerative braking paddles. 3D-printed enclosures, sealed with an O-ring, house electronics and provide ergonomic grip geometry.</p>
 </div>
@@ -45,9 +45,9 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title">Developing Driver Criteria</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Developing Driver Criteria</h2>
 <h3>Wheel positioning</h3>
 <p>I conducted tests on previous cars and our ergonomics rig to establish how much the wheel could move relative to the driver, informing the geometry of the steering column, front roll hoop and dashboard, and other driver systems.</p>
 </div>
@@ -68,9 +68,9 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title">Design Process</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Design Process</h2>
 <h3>Visualizing Ideas</h3>
 <p>Exploring form silhouettes with reference to component placements and clearances for compact packaging.</p>
 </div>
@@ -115,7 +115,7 @@ details: |
 </section>
 
 <h2 class="section-title">Manufacturing</h2>
-<div style="margin-top: calc(var(--gap) * 2)">
+<div>
 {% include figure.html src="manufacturing-texture.jpg" caption="Final texture radiates center outwards following a square knurl bump map." %}
 </div>
 <section class="chapter pgrid">

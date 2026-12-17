@@ -45,7 +45,7 @@
   --text-lg:    clamp(13px, 1.1vw, 16px);     /* project subtitles + section headings */
   --text-name:  clamp(14px, 1.25vw, 18px);    /* "Sapna Tayal" */
   --text-title: clamp(16px, 1.6vw, 22px);     /* project page titles */
-  --page-pad: max(12px, var(--base));                 /* edge padding (Cargo: 1rem) */
+  --page-pad: 120px;                                  /* side margins, whole site (smaller screens: see media queries below) */
   --gap: max(10px, var(--base));                      /* space between thumbnails (Cargo: 1rem) */
   --radius: 0;           /* sharp corners */
   --card-ratio: 7 / 4;   /* thumbnail shape (Cargo: 488 x 279) — keep in step with --thumb-h */
@@ -58,8 +58,9 @@
   --space: calc(var(--thumb-h) / 2);     /* big vertical spacing = half a thumbnail */
   --intro-inset: 0.5;   /* intro starts/ends this far into the first/last column (0.5 = middle) */
 }
-@media (max-width: 900px) { :root { --cols: 2; --intro-inset: 0.25; } }  /* 1/4 of col 1 → 3/4 of col 2 */
-@media (max-width: 560px) { :root { --cols: 1; --intro-inset: 0; --space: calc(var(--thumb-h) / 4); } }  /* phones: full width, tighter spacing */
+@media (max-width: 1200px) { :root { --page-pad: 64px; } }
+@media (max-width: 900px) { :root { --cols: 2; --intro-inset: 0.25; --page-pad: 32px; } }  /* 1/4 of col 1 → 3/4 of col 2 */
+@media (max-width: 560px) { :root { --cols: 1; --intro-inset: 0; --page-pad: 16px; --space: calc(var(--thumb-h) / 4); } }  /* phones: full width, tighter spacing */
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,7 +92,7 @@ main { padding: 0 var(--page-pad); }
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: calc(var(--page-pad) * 0.7) var(--page-pad) 0;
+  padding: calc(max(12px, var(--base)) * 0.7) var(--page-pad) 0;   /* top stays small; sides follow the page margin */
 }
 .site-name { font-size: var(--text-name); font-weight: 500; line-height: 1.2; }
 
@@ -206,10 +207,14 @@ main { padding: 0 var(--page-pad); }
 .row-caption { text-align: center; margin: 0.5em 0 0; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
 .chapter-media > .row, .chapter-media > .row-caption { grid-column: 1 / -1; }
 
-/* A section holding several chapters (e.g. "Designed Objects" → lamp, bag, …) */
-.section-title { margin: calc(var(--space) * 1.5) 0 0; padding-top: var(--gap); border-top: 1px solid var(--line); font-size: var(--text-lg); }
-.section-title .chapter-num { display: inline; margin: 0 1em 0 0; }
-.section-title + .chapter { margin-top: calc(var(--gap) * 2); }
+/* Sections. The heading sits at the top of the text column, level with the top of the images.
+   .section-start = first chapter of a section (rule above it, heading inside its text column).
+   .section-title = heading above full-width content (rows, thirds) — content follows closely. */
+.section-start { padding-top: calc(var(--gap) * 1.5); border-top: 1px solid var(--line); }
+.section-heading { font-size: var(--text-lg); margin: 0 0 1em; }
+.section-heading + h3 { margin-top: 0; }
+.section-title { margin: calc(var(--space) * 1.5) 0 0; padding-top: calc(var(--gap) * 1.5); border-top: 1px solid var(--line); font-size: var(--text-lg); }
+h2.section-title + * { margin-top: var(--gap); }
 /* Big centred statement (e.g. a key statistic) */
 .statement { margin: calc(var(--space) * 1.5) 0 0; }
 .statement > * { grid-column: 4 / 10; margin: 0; }
@@ -231,7 +236,7 @@ main { padding: 0 var(--page-pad); }
 .chapter-text a, .project-details a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .chapter { margin-top: calc(var(--space) * 1.5); align-items: start; }
-.chapter-text { grid-column: 1 / 4; position: sticky; top: var(--page-pad); line-height: 1.6; }
+.chapter-text { grid-column: 1 / 4; position: sticky; top: var(--gap); line-height: 1.6; }
 .chapter-text h2 { font-size: var(--text-lg); margin: 0 0 0.75em; }
 .chapter-text p { margin: 0 0 0.9em; }
 .chapter-num { display: block; font-size: var(--text-xs); color: var(--ink-soft); margin-bottom: 0.4em; }

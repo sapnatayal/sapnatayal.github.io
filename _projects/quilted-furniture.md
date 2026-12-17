@@ -31,9 +31,9 @@ details: |
 {% include figure.html src="table-steps.jpg" caption="Flat-to-shape steps of the side table" %}
 </div>
 
-<h2 class="section-title">Method Overview</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Method Overview</h2>
 <h3>Leveraging the machine’s strengths</h3>
 <p>Modern CNC quilting machines, offer precision, reliability, and scale. However, their potential remains largely untapped beyond flat, fabric-based products like quilts. We take advantage of the machine’s unique features to craft unique, surprising, fully functional objects.</p>
 </div>
@@ -51,9 +51,9 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title">Designed Objects</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Designed Objects</h2>
 <h3>1. Lamp</h3>
 <p>Made up of four panel types for localized functions to achieve dynamic functionality: plain acrylic at the base, cardstock-laminated panels in the inner ring, LED-integrated "active" panels in the upright section, and open spaces at the top for a graceful fabric drape as the lampshade.</p>
 </div>
@@ -102,9 +102,9 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title">Design Process</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Design Process</h2>
 <h3>Sewing Possibilities</h3>
 <p>A research-through-design process to play with different sewing and gathering methods and studying their effects.</p>
 </div>
@@ -122,9 +122,9 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title">Technical Process</h2>
-<section class="chapter pgrid">
+<section class="chapter pgrid section-start">
 <div class="chapter-text">
+<h2 class="section-heading">Technical Process</h2>
 <h3>Scaling up</h3>
 <p>We adapt the machine (11 ft × 25 in sewing area) for large scale rigid panel fabrication by replacing the typical fabric rolling method with a height-adjustable table. A weighted rod threaded through the fabric edge maintains tension and alignment during stitching.</p>
 </div>
