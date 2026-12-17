@@ -1,0 +1,20 @@
+# Images on the Craft page (/craft/), in order. Files live in assets/images/craft/.
+# w and h are the pixel size, used to keep the layout steady while images load.
+# Add, remove or reorder freely.
+- { file: 01.jpg, w: 1200, h: 1600, alt: "Wooden stool with an interlocking frame" }
+- { file: 02.jpg, w: 1600, h: 1200, alt: "Fused glass dish with a colourful square pattern" }
+- { file: 03.jpg, w: 1600, h: 1200, alt: "Calligraphy in blue ink on black paper" }
+- { file: 04.jpg, w: 1600, h: 1200, alt: "Photograph of a city street seen through a dark window" }
+- { file: 05.jpg, w: 700,  h: 495,  alt: "Sketchbook pages of product form studies" }
+- { file: 06.jpg, w: 900,  h: 675,  alt: "Close-up of the wooden stool's joinery" }
+- { file: 07.jpg, w: 1600, h: 1200, alt: "Carved wooden spatula resting in a pan" }
+- { file: 08.jpg, w: 1536, h: 1152, alt: "Small robot car with exposed electronics" }
+- { file: 09.jpg, w: 500,  h: 669,  alt: "Pen sketch of the stool's joinery" }
+- { file: 10.jpg, w: 1200, h: 1600, alt: "White calligraphy poem on black paper" }
+- { file: 11.jpg, w: 1600, h: 1114, alt: "Photograph of a sunset over the city" }
+- { file: 12.jpg, w: 1600, h: 914,  alt: "Render of a round device with a dial in a white dock" }
+- { file: 13.jpg, w: 1600, h: 1200, alt: "Photo collage with a blacked-out page and a campus lawn" }
+- { file: 14.jpg, w: 800,  h: 556,  alt: "Pencil drawings of crumpled paper" }
+- { file: 15.jpg, w: 1200, h: 1600, alt: "Photograph of a cloud above a tower at dusk" }
+- { file: 16.jpg, w: 1600, h: 1019, alt: "Calligraphy in black ink on white paper" }
+- { file: 17.jpg, w: 1600, h: 914,  alt: "Render of a planter surrounded by greenery" }

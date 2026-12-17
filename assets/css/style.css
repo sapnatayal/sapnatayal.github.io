@@ -57,6 +57,10 @@
   --thumb-h: calc(var(--col) * 4 / 7);   /* height of one thumbnail */
   --space: calc(var(--thumb-h) / 2);     /* big vertical spacing = half a thumbnail */
   --intro-inset: 0.5;   /* intro starts/ends this far into the first/last column (0.5 = middle) */
+
+  /* Header bar (stays at the top while you scroll) */
+  --header-pad: calc(max(12px, var(--base)) * 0.9);                 /* space above and below the name */
+  --header-h: calc(2 * var(--header-pad) + var(--text-name) * 1.2); /* full height of the bar */
 }
 @media (max-width: 1200px) { :root { --page-pad: 64px; } }
 @media (max-width: 900px) { :root { --cols: 2; --intro-inset: 0.25; --page-pad: 32px; } }  /* 1/4 of col 1 → 3/4 of col 2 */
@@ -89,10 +93,17 @@ main { padding: 0 var(--page-pad); }
 
 /* ---------- Header / footer ---------- */
 .site-header {
+  position: sticky;   /* always visible, like the old Cargo site */
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: calc(max(12px, var(--base)) * 1.5) var(--page-pad) 0;   /* top margin above the name (was × 0.7); sides follow the page margin */
+  padding: var(--header-pad) var(--page-pad);   /* sides follow the page margin */
+  /* Frosted glass across the full width: change the last number (0–1) for more/less see-through */
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 .site-name { font-size: var(--text-name); font-weight: 500; line-height: 1.2; }
 
@@ -237,7 +248,7 @@ h2.section-title + * { margin-top: var(--gap); }
 
 .chapter { margin-top: calc(var(--space) * 1.5); align-items: start; }
 .project-intro + .chapter { margin-top: 0; }   /* a section straight after the intro: the intro's own bottom space is enough */
-.chapter-text { grid-column: 1 / 4; position: sticky; top: var(--gap); line-height: 1.6; }
+.chapter-text { grid-column: 1 / 4; position: sticky; top: calc(var(--header-h) + var(--gap)); line-height: 1.6; }
 .chapter-text h2 { font-size: var(--text-lg); margin: 0 0 0.75em; }
 .chapter-text p { margin: 0 0 0.9em; }
 .chapter-num { display: block; font-size: var(--text-xs); color: var(--ink-soft); margin-bottom: 0.4em; }
@@ -277,3 +288,35 @@ h2.section-title + * { margin-top: var(--gap); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin: 2rem 0; }
 .pair img { margin: 0; width: 100%; }
 @media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
+
+/* ---------- Craft page (/craft/) ----------
+   Masonry collage in the old Cargo order: each image drops into the shortest column. */
+.craft-intro { padding: calc(var(--space) * 0.5) 0 calc(var(--space) * 0.5); }
+.craft-intro p {
+  margin: 0;
+  max-width: calc(var(--col) * 1.25);
+  font-size: var(--text-intro);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.collage { --collage-cols: 3; columns: var(--collage-cols); column-gap: var(--gap); }   /* (CSS columns = no-JavaScript fallback) */
+.collage.is-masonry { columns: auto; display: flex; gap: var(--gap); align-items: flex-start; }
+.collage-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.collage-item { display: block; break-inside: avoid; margin-bottom: var(--gap); cursor: zoom-in; background: var(--placeholder); aspect-ratio: var(--ar); }
+.collage.is-masonry .collage-item { margin-bottom: 0; }
+.collage-item img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .collage { --collage-cols: 2; } }
+@media (max-width: 560px) { .collage { --collage-cols: 1; } }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 20;
+  display: grid; place-items: center;
+  padding: calc(var(--header-h) + var(--gap)) var(--page-pad) var(--page-pad);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }

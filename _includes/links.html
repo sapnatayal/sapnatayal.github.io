@@ -1,5 +1,9 @@
 <ul class="link-row">
   {% for link in site.data.links %}
+  {% if link.internal %}
+  <li><a href="{{ link.url | relative_url }}">{{ link.label }}</a></li>
+  {% else %}
   <li><a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="noopener"{% endunless %}>{{ link.label }}</a></li>
+  {% endif %}
   {% endfor %}
 </ul>

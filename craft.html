@@ -1,0 +1,70 @@
+---
+layout: default
+title: Craft
+permalink: /craft/
+body_class: page-craft
+---
+<section class="craft-intro">
+  <p>I love to make. This is a collection of some of my woodworking, glass, calligraphy, photography and more :)</p>
+</section>
+
+<!-- Masonry collage: without JavaScript it falls back to CSS columns.
+     The script below places each image in the shortest column, in order (like the old Cargo gallery). -->
+<section class="collage" aria-label="Craft collage">
+  {% for img in site.data.craft %}
+  <a class="collage-item" href="{{ '/assets/images/craft/' | append: img.file | relative_url }}" style="--ar: {{ img.w }} / {{ img.h }}" data-ar="{{ img.h | times: 1.0 | divided_by: img.w }}">
+    <img src="{{ '/assets/images/craft/' | append: img.file | relative_url }}" width="{{ img.w }}" height="{{ img.h }}" alt="{{ img.alt }}" loading="{% if forloop.index > 6 %}lazy{% else %}eager{% endif %}">
+  </a>
+  {% endfor %}
+</section>
+
+<div class="lightbox" hidden>
+  <img alt="">
+</div>
+
+<script>
+(function () {
+  var collage = document.querySelector('.collage');
+  var items = Array.prototype.slice.call(collage.querySelectorAll('.collage-item'));
+
+  // Masonry: each image goes into whichever column is currently shortest.
+  function layout() {
+    var n = parseInt(getComputedStyle(collage).getPropertyValue('--collage-cols'), 10) || 3;
+    collage.innerHTML = '';
+    collage.classList.add('is-masonry');
+    var cols = [], heights = [];
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement('div');
+      c.className = 'collage-col';
+      collage.appendChild(c);
+      cols.push(c); heights.push(0);
+    }
+    items.forEach(function (item) {
+      var k = heights.indexOf(Math.min.apply(null, heights));
+      cols[k].appendChild(item);
+      heights[k] += parseFloat(item.dataset.ar) + 0.02;   // + a little for the gap
+    });
+  }
+  var last;
+  function maybeLayout() {
+    var n = getComputedStyle(collage).getPropertyValue('--collage-cols').trim();
+    if (n !== last) { last = n; layout(); }
+  }
+  maybeLayout();
+  window.addEventListener('resize', maybeLayout);
+
+  // Click an image to see it larger; click again or press Esc to close.
+  var box = document.querySelector('.lightbox'), big = box.querySelector('img');
+  items.forEach(function (item) {
+    item.addEventListener('click', function (e) {
+      e.preventDefault();
+      var img = item.querySelector('img');
+      big.src = img.src; big.alt = img.alt;
+      box.hidden = false;
+    });
+  });
+  function close() { box.hidden = true; big.removeAttribute('src'); }
+  box.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>

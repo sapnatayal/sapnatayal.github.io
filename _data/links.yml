@@ -6,3 +6,6 @@
   url: mailto:sata8923@colorado.edu       # ← replace
 - label: LinkedIn
   url: https://www.linkedin.com/in/sapnatayal/     # ← replace
+- label: Craft
+  url: /craft/
+  internal: true
