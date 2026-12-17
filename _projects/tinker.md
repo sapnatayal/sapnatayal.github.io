@@ -24,7 +24,7 @@ details: Designing for meaningful connections with electronic devices. Design th
 {% include figure.html src="string-details.jpg" caption="String for headband tensioning, earcup adjustment (left) and holding cushion fabric (right). Strung by you for accessible adjustability and replaceability." %}
 </div>
 
-<h2 class="section-title"><span class="chapter-num">01</span>Motivations</h2>
+<h2 class="section-title">Motivations</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <p>Headphones are expressive personal devices, but their form and function remain static.</p>
@@ -46,7 +46,7 @@ details: Designing for meaningful connections with electronic devices. Design th
 </div>
 </div>
 
-<h2 class="section-title"><span class="chapter-num">02</span>What makes us throw away devices?</h2>
+<h2 class="section-title">What makes us throw away devices?</h2>
 <div class="thirds">
 <div>
 <h3>1. Accessibility</h3>
@@ -68,13 +68,13 @@ details: Designing for meaningful connections with electronic devices. Design th
 </div>
 </div>
 
-<h2 class="section-title"><span class="chapter-num">03</span>Development</h2>
+<h2 class="section-title">Development</h2>
 <div class="row" style="margin-top: calc(var(--gap) * 2)">
 {% include figure.html src="development-1.jpg" caption="Shared mounting points between interchangeable parts." %}
 {% include figure.html src="development-2.jpg" caption="Intuitive mechanisms that engage you in assembly to form closer connections to the object." %}
 </div>
 
-<h2 class="section-title"><span class="chapter-num">04</span>Design Iterations</h2>
+<h2 class="section-title">Design Iterations</h2>
 <div style="margin-top: calc(var(--gap) * 2)">
 {% include figure.html src="iterations.jpg" caption="Quick CAD and 3D models to prototype methods for disassembly and modularity." %}
 </div>

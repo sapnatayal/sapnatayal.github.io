@@ -26,7 +26,7 @@ details: |
 
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">01</span>
+
 <h2>Dendrochronology</h2>
 <p>Inspired by trees and how they record their life experiences in their rings, the device renders time as something tangible and felt. I explore human-nonhuman relationships through this temporal mark-making with a data-driven, documentative approach.</p>
 </div>
@@ -40,7 +40,7 @@ details: |
 
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">02</span>
+
 <h2>Process</h2>
 </div>
 <div class="chapter-media">
@@ -66,7 +66,7 @@ details: |
 
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">03</span>
+
 <h2>Electronics</h2>
 </div>
 <div class="chapter-media">
@@ -80,7 +80,7 @@ details: |
 
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">04</span>
+
 <h2>Ideation Process</h2>
 </div>
 <div class="chapter-media">

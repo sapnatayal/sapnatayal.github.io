@@ -31,7 +31,7 @@ details: |
 {% include figure.html src="table-steps.jpg" caption="Flat-to-shape steps of the side table" %}
 </div>
 
-<h2 class="section-title"><span class="chapter-num">01</span>Method Overview</h2>
+<h2 class="section-title">Method Overview</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>Leveraging the machine’s strengths</h3>
@@ -51,7 +51,7 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title"><span class="chapter-num">02</span>Designed Objects</h2>
+<h2 class="section-title">Designed Objects</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>1. Lamp</h3>
@@ -102,7 +102,7 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title"><span class="chapter-num">03</span>Design Process</h2>
+<h2 class="section-title">Design Process</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>Sewing Possibilities</h3>
@@ -122,7 +122,7 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title"><span class="chapter-num">04</span>Technical Process</h2>
+<h2 class="section-title">Technical Process</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>Scaling up</h3>

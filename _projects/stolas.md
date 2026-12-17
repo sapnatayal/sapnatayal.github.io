@@ -22,7 +22,7 @@ details: One donated at Pittsburgh’s Contemporary Craft Auction, one gifted, a
 </div>
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">01</span>
+
 <h2>Inspiration</h2>
 <p>Stolas beetles, inspire both the form and its purpose—to take a closer look at the creatures we share the planet with.</p>
 </div>
@@ -33,7 +33,7 @@ details: One donated at Pittsburgh’s Contemporary Craft Auction, one gifted, a
 </section>
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">02</span>
+
 <h2>Ideation</h2>
 <p>A traditional magnifying glass handle—thin, long, and designed for one-handed use creates distance from the tool. Instead, through a wider grip I hope to bring you closer.</p>
 <p>The flared design inspired by the beetle creates smooth transitions between the wooden form and the glass. It focuses on subtle affordances, like a divot around the top edge, fostering a more intimate interaction.</p>
@@ -45,7 +45,7 @@ details: One donated at Pittsburgh’s Contemporary Craft Auction, one gifted, a
 </section>
 <section class="chapter pgrid">
 <div class="chapter-text">
-<span class="chapter-num">03</span>
+
 <h2>Fabrication</h2>
 </div>
 <div class="chapter-media">

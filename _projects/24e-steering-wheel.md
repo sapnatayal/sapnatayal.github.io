@@ -22,7 +22,7 @@ details: |
 {% include figure.html src="overview-strip.jpg" alt="Steering wheel views" %}
 </div>
 
-<h2 class="section-title"><span class="chapter-num">01</span>Design Overview</h2>
+<h2 class="section-title">Design Overview</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>Built up in layers</h3>
@@ -45,7 +45,7 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title"><span class="chapter-num">02</span>Developing Driver Criteria</h2>
+<h2 class="section-title">Developing Driver Criteria</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>Wheel positioning</h3>
@@ -68,7 +68,7 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title"><span class="chapter-num">03</span>Design Process</h2>
+<h2 class="section-title">Design Process</h2>
 <section class="chapter pgrid">
 <div class="chapter-text">
 <h3>Visualizing Ideas</h3>
@@ -114,7 +114,7 @@ details: |
 </div>
 </section>
 
-<h2 class="section-title"><span class="chapter-num">04</span>Manufacturing</h2>
+<h2 class="section-title">Manufacturing</h2>
 <div style="margin-top: calc(var(--gap) * 2)">
 {% include figure.html src="manufacturing-texture.jpg" caption="Final texture radiates center outwards following a square knurl bump map." %}
 </div>

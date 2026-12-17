@@ -203,7 +203,7 @@ main { padding: 0 var(--page-pad); }
 /* Row of images at equal heights, nothing cropped (figures carry w/h → flex) */
 .row { display: flex; gap: var(--gap); align-items: flex-start; }
 .row > .fig { min-width: 0; flex: 1 1 0%; }
-.row-caption { margin: 0.5em 0 0; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
+.row-caption { text-align: center; margin: 0.5em 0 0; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
 .chapter-media > .row, .chapter-media > .row-caption { grid-column: 1 / -1; }
 
 /* A section holding several chapters (e.g. "Designed Objects" → lamp, bag, …) */
@@ -246,7 +246,7 @@ main { padding: 0 var(--page-pad); }
 .fig-media.is-missing { display: grid; place-items: center; }
 .fig-media.is-missing:not([style]) { aspect-ratio: 3 / 2; }
 .fig-missing { color: var(--ink-soft); font-size: var(--text-xs); padding: 1rem; }
-.fig figcaption { margin-top: 0.5em; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
+.fig figcaption { text-align: center; margin-top: 0.5em; font-size: var(--text-small); color: var(--ink-soft); line-height: 1.4; }
 
 .project-next {
   display: flex; justify-content: space-between; align-items: baseline;
