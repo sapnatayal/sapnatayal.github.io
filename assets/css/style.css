@@ -92,7 +92,7 @@ main { padding: 0 var(--page-pad); }
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: calc(max(12px, var(--base)) * 0.7) var(--page-pad) 0;   /* top stays small; sides follow the page margin */
+  padding: calc(max(12px, var(--base)) * 1.5) var(--page-pad) 0;   /* top margin above the name (was × 0.7); sides follow the page margin */
 }
 .site-name { font-size: var(--text-name); font-weight: 500; line-height: 1.2; }
 
