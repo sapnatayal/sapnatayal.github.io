@@ -3,8 +3,8 @@ title: Computational planning tool for stained glass
 subtitle: Human-Computer Interaction research paper
 order: 1
 year: 2026
-cover: /assets/images/projects/stained-glass/balloon-dog.jpg
-cover_alt: Balloon dog stained glass design, its cut plan, and the finished piece
+cover: /assets/images/projects/stained-glass/cover.jpg
+cover_alt: Finished stained glass balloon dog and flower panels
 hero: balloon-dog.jpg
 hero_caption: Balloon dog design, its placement and cut plan, and the finished piece.
 details: |
@@ -37,6 +37,7 @@ details: |
 </div>
 <div class="chapter-media">
 {% include figure.html src="UI Overview.jpg" span="2" w="2800" h="920" caption="The tool’s three panels: Design, Sheets, and Assign &amp; Output." %}
+{% include figure.html src="sheet extraction.jpg" span="2" w="3000" h="1250" caption="Adding a glass sheet: (1) upload a photo with a measurement reference, (2) trace a rough outline, (3) draw the reference, and (4) enter its real-world length." %}
 </div>
 </section>
 <section class="chapter pgrid">
