@@ -236,6 +236,7 @@ h2.section-title + * { margin-top: var(--gap); }
 .chapter-text a, .project-details a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .chapter { margin-top: calc(var(--space) * 1.5); align-items: start; }
+.project-intro + .chapter { margin-top: 0; }   /* a section straight after the intro: the intro's own bottom space is enough */
 .chapter-text { grid-column: 1 / 4; position: sticky; top: var(--gap); line-height: 1.6; }
 .chapter-text h2 { font-size: var(--text-lg); margin: 0 0 0.75em; }
 .chapter-text p { margin: 0 0 0.9em; }
